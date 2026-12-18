@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="Choose a path to learn more about Moroni Morales." />
+        <meta name="author" content="Moroni Morales" />
+        <title>Choose Your Path - Moroni Morales</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css" />
+        <link href="css/styles.css" rel="stylesheet" />
+        <style>
+            .game-masthead {
+                background-image: none;
+                background-color: #0b1f3a;
+            }
+
+            .game-main {
+                padding: 3rem 1rem 5rem;
+            }
+
+            .game-panel {
+                max-width: 900px;
+                margin: 0 auto;
+                padding: clamp(1.5rem, 5vw, 3rem);
+                background: #fff;
+                border: 1px solid #e6e2d9;
+                border-radius: 0.75rem;
+                box-shadow: 0 0.75rem 2rem rgba(11, 31, 58, 0.1);
+            }
+
+            .round-label {
+                margin: 0 0 0.5rem;
+                color: #64748b;
+                font-family: "Open Sans", sans-serif;
+                font-size: 0.8rem;
+                font-weight: 800;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+            }
+
+            .game-panel h2 {
+                margin-bottom: 0.75rem;
+            }
+
+            .game-instructions {
+                margin: 0 0 2rem;
+            }
+
+            .door-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 1.25rem;
+            }
+
+            .door-choice {
+                position: relative;
+                min-height: 12rem;
+                padding: 2rem 1rem 1.5rem;
+                overflow: hidden;
+                color: #fff;
+                background: linear-gradient(145deg, #17385f, #0b1f3a);
+                border: 8px solid #c9ad75;
+                border-radius: 0.75rem 0.75rem 0.25rem 0.25rem;
+                box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.2), 0 0.4rem 0 #947a4c;
+                cursor: pointer;
+                font-family: "Open Sans", sans-serif;
+                transition: transform 150ms ease, filter 150ms ease;
+            }
+
+            .door-choice:hover {
+                filter: brightness(1.15);
+                transform: translateY(-3px);
+            }
+
+            .door-choice:focus-visible,
+            .next-door:focus-visible,
+            .restart-link:focus-visible {
+                outline: 3px solid #d49d25;
+                outline-offset: 4px;
+            }
+
+            .door-number {
+                display: block;
+                color: #e8d8b5;
+                font-size: 0.75rem;
+                font-weight: 800;
+                letter-spacing: 0.12em;
+            }
+
+            .door-label {
+                display: block;
+                min-height: 1.5rem;
+                margin-top: 0.75rem;
+                font-size: 1.1rem;
+                font-weight: 700;
+            }
+
+            .answer-panel {
+                display: flex;
+                flex-direction: column;
+                min-height: 12rem;
+                margin-top: 2rem;
+                padding-top: 1.5rem;
+                border-top: 1px solid #e6e2d9;
+            }
+
+            .answer-panel h3 {
+                margin: 0;
+                color: #0b1f3a;
+                font-size: 1.4rem;
+            }
+
+            .answer-copy {
+                flex: 1;
+                min-height: 2rem;
+                margin: 0.75rem 0 1.5rem;
+                white-space: pre-wrap;
+            }
+
+            .next-door {
+                align-self: flex-end;
+                padding: 0.75rem 1.25rem;
+                color: #fff;
+                background: #0b1f3a;
+                border: 0;
+                border-radius: 0.3rem;
+                cursor: pointer;
+                font-family: "Open Sans", sans-serif;
+                font-size: 0.9rem;
+                font-weight: 800;
+                letter-spacing: 0.04em;
+            }
+
+            .next-door:hover,
+            .restart-link:hover {
+                background: #17385f;
+            }
+
+            .end-screen {
+                padding: 2rem 0 0.5rem;
+                text-align: center;
+            }
+
+            .end-screen h2 {
+                margin-bottom: 1.5rem;
+            }
+
+            .restart-link {
+                display: inline-block;
+                padding: 0.8rem 1.3rem;
+                color: #fff;
+                background: #0b1f3a;
+                border-radius: 0.3rem;
+                font-family: "Open Sans", sans-serif;
+                font-size: 0.9rem;
+                font-weight: 800;
+                text-decoration: none;
+            }
+
+            @media (max-width: 640px) {
+                .door-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .door-choice {
+                    min-height: 8rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-light" id="mainNav">
+            <div class="container px-4 px-lg-5">
+                <a class="navbar-brand" href="index.html">Home</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    Menu
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto py-4 py-lg-0">
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="about.html">About Me</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="webapp.html">Games</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <header class="masthead game-masthead">
+            <div class="container position-relative px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <div class="site-heading">
+                            <h1>Choose Your Path</h1>
+                            <span class="subheading">Choose what you would like to learn about Moroni Morales</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="game-main">
+            <section class="game-panel" aria-live="polite">
+                <div id="choice-screen">
+                    <p class="round-label" id="round-label">Round 1 of 2</p>
+                    <h2>Pick something to learn about Moroni Morales</h2>
+                    <p class="game-instructions">Selecting a door will reveal more about Moroni Morales</p>
+                    <div class="door-grid" id="door-grid"></div>
+                    <div class="answer-panel" id="answer-panel" hidden>
+                        <h3>Behind this door</h3>
+                        <p class="answer-copy" id="answer-copy"></p>
+                        <button class="next-door" id="next-door" type="button">Next Door</button>
+                    </div>
+                </div>
+                <div class="end-screen" id="end-screen" hidden>
+                    <h2>Thank you for learning a bit more about me!</h2>
+                    <a class="restart-link" href="webapp.html">Start the game again</a>
+                </div>
+            </section>
+        </main>
+        <footer class="border-top">
+            <div class="container px-4 px-lg-5">
+                <div class="small text-center text-muted fst-italic">Moroni Morales</div>
+            </div>
+        </footer>
+        <script>
+            // Fill in each label and answer. Each door's children are the three choices in the next round.
+            const gamePaths = [
+                {
+                    label: "Experience",
+                    answer: "Moroni has worked several jobs over the past several years, gaining lots of experience in many different fields and most especially customer service",
+                    children: [
+                        {
+                            label: "Long Creek Construction",
+                            answer: "Moroni worked at Long Creek Construction for many different periods between 2020-2025, doing basic labor, customer service, logistics and project management."
+                        },
+                        {
+                            label: "Glide",
+                            answer: "Moroni worked at Glide as a summer salesman, learning lots of interpersonal skills as well as learning how to perservere through difficult time periods."
+                        },
+                        {
+                            label: "Crumbl Cookies",
+                            answer: "At Crumbl Cookies Moroni learned the importance of following procedures. Procedures had to be strictly follwed in order to ensure cookies were made properly and to follow health safety standards."
+                        }
+                    ]
+                },
+                {
+                    label: "Skills",
+                    answer: "Moroni has developed lots of important skills over the years which help him excel in the workplace",
+                    children: [
+                        {
+                            label: "Bilingual",
+                            answer: "Moroni learned to speak Spanish during his time serving as a full time missionary for the Church of Jesus Christ of Latter-Day Saints in Pachuca, Mexico. He is now fluent in it"
+                        },
+                        {
+                            label: "Problem Solver",
+                            answer: "During his time at Long Creek Construction, Moroni was responsible for managing projects and the logistics related to their materials. If a problem arose, he was expected to find a solution to ensure the materials were at the jobsite. This taught him to quickly find solutions to problems to ensure everything could still be completed."
+                        },
+                        {
+                            label: "Team Player",
+                            answer: "Moroni values the input of all those around him. He prioritizes working in a group to reach a decision and ensures that the group works together to come to a conclusion. He is also good at following a leader and ensures to do his part."
+                        }
+                    ]
+                },
+                {
+                    label: "Values",
+                    answer: "Moroni has lots of values which he stands behind. These values have been pre-determined and are a core part of who he is.",
+                    children: [
+                        {
+                            label: "Integrity & Honesty",
+                            answer: "Moroni works hard to show integrity in all of his actions, making sure he stands behind what he does and avoiding doing things which could be hypocritical or which could lead to bad decisions. He is also very honest, prioritizing telling the truth and not lying about his actions even if it means he has to take responsibility for a mistake which happened and is his responibility."
+                        },
+                        {
+                            label: "Respect",
+                            answer: "Moroni respects all those around him. No matter who they are, he respects them and treats them with the highest respect as a result. He knows that respect is earned and works hard to earn the mutual respect of others."
+                        },
+                        {
+                            label: "Kindness",
+                            answer: "Moroni is kind to those around him. This is an important part of who he is, and what he believes to be right. He believes that everybody deserves to be treated with kindness, and works extremely hard to ensure others feel this extent of that kindness. He is not kind for any sort of gain but rather because that is what he believes everybody deserves, no matter the circumstances."
+                        }
+                    ]
+                }
+            ];
+
+            const doorGrid = document.getElementById("door-grid");
+            const roundLabel = document.getElementById("round-label");
+            const answerPanel = document.getElementById("answer-panel");
+            const answerCopy = document.getElementById("answer-copy");
+            const choiceScreen = document.getElementById("choice-screen");
+            const endScreen = document.getElementById("end-screen");
+            const nextDoorButton = document.getElementById("next-door");
+            let currentDoors = gamePaths;
+            let currentRound = 1;
+            let selectedDoor = null;
+
+            function renderDoors() {
+                doorGrid.replaceChildren();
+
+                currentDoors.forEach(function (door, index) {
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "door-choice";
+                    button.setAttribute("aria-label", door.label || "Choose option " + (index + 1));
+
+                    const label = document.createElement("span");
+                    label.className = "door-label";
+                    label.textContent = door.label;
+
+                    button.append(label);
+                    button.addEventListener("click", function () {
+                        selectedDoor = door;
+                        answerCopy.textContent = door.answer;
+                        doorGrid.hidden = true;
+                        answerPanel.hidden = false;
+                        nextDoorButton.focus();
+                    });
+                    doorGrid.appendChild(button);
+                });
+            }
+
+            nextDoorButton.addEventListener("click", function () {
+                if (!selectedDoor) {
+                    return;
+                }
+
+                if (selectedDoor.children) {
+                    currentDoors = selectedDoor.children;
+                    currentRound += 1;
+                    roundLabel.textContent = "Round " + currentRound + " of 2";
+                    answerPanel.hidden = true;
+                    doorGrid.hidden = false;
+                    selectedDoor = null;
+                    renderDoors();
+                    doorGrid.querySelector("button").focus();
+                } else {
+                    choiceScreen.hidden = true;
+                    endScreen.hidden = false;
+                    endScreen.querySelector("a").focus();
+                }
+            });
+
+            renderDoors();
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
