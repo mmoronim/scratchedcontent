@@ -1,0 +1,85 @@
+body{
+    background-color: rgb(176, 141, 114);
+    text-align: center;
+    padding-bottom: 5rem;
+}
+h1{
+    color: rgb(9, 86, 41);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 50px;
+}
+h2{
+    color: rgb(255, 255, 255);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 40px;
+}
+li{
+    color: rgb(255, 255, 255);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 30px;
+}
+ul{
+    color: rgb(255, 255, 255);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 25px;
+}
+p{
+    color: rgb(255, 255, 255);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 20px;
+}
+.youtube-video{
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 16 / 9;
+    margin: 1rem auto;
+}
+.youtube-video iframe{
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+.game-category{
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto 3rem;
+}
+.game-category img{
+    display: block;
+    margin: 0 auto;
+}
+.game-name ul{
+    list-style-position: inside;
+    padding-left: 0;
+    text-align: center;
+}
+div.game-name{
+    color: rgb(255, 255, 255);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 25px;
+    position: static;
+}
+div.game-category{
+    color: rgb(255, 255, 255);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 25px;
+    position: static;
+}
+div.anchor{
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1.25rem;
+    font-weight: bold;
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 1rem;
+    background-color: rgb(9, 86, 41);
+}
+div.anchor a{
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+}
